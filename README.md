@@ -8,17 +8,45 @@ Spring Boot + RabbitMQ 实现：按异常类型进行 Ack/Nack，配合 Spring R
 
 - JDK 17+
 - Maven 3.6+
-- RabbitMQ 3.x（本地 5672 或 Docker: `docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:3-management`）
+- Docker Desktop（推荐）或本地安装 RabbitMQ 3.x
 
-## 运行
+## 快速启动
 
-确保 RabbitMQ 已启动（本地 5672 或 Docker: `docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:3-management`）。
+### 方式一：使用 Docker Compose（推荐）
 
 ```bash
+# 启动 RabbitMQ
+docker-compose up -d
+
+# 查看 RabbitMQ 状态
+docker-compose ps
+
+# 停止 RabbitMQ
+docker-compose down
+```
+
+RabbitMQ 管理界面：http://localhost:15672（用户名/密码：`guest`/`guest`）
+
+### 方式二：使用 Docker 命令
+
+```bash
+docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+```
+
+### 方式三：本地安装 RabbitMQ
+
+确保 RabbitMQ 运行在 `localhost:5672`
+
+## 运行应用
+
+确保 RabbitMQ 已启动后，运行应用：
+
+```bash
+# 使用 Maven
 mvn spring-boot:run
 ```
 
-若未安装 Maven，可用 IDE 打开项目后运行 `MqDlqDemoApplication`。
+或使用 IDE 打开项目后运行 `MqDlqDemoApplication` 主类。
 
 ## 测试场景（通过 `/send/order` 发送不同 orderId）
 
