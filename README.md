@@ -15,17 +15,18 @@ Spring Boot + RabbitMQ 实现：按异常类型进行 Ack/Nack，配合 Spring R
 ### 方式一：使用 Docker Compose（推荐）
 
 ```bash
-# 启动 RabbitMQ
+# 启动 RabbitMQ + MySQL（本地消息表）
 docker-compose up -d
 
-# 查看 RabbitMQ 状态
+# 查看服务状态
 docker-compose ps
 
-# 停止 RabbitMQ
+# 停止服务
 docker-compose down
 ```
 
 RabbitMQ 管理界面：http://localhost:15672（用户名/密码：`guest`/`guest`）
+MySQL：`localhost:3306`（数据库：`mq_dlq_demo`，用户/密码：`app`/`app`）
 
 ### 方式二：使用 Docker 命令
 
@@ -39,7 +40,7 @@ docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
 ## 运行应用
 
-确保 RabbitMQ 已启动后，运行应用：
+确保 RabbitMQ + MySQL 已启动后，运行应用：
 
 ```bash
 # 使用 Maven
@@ -47,6 +48,10 @@ mvn spring-boot:run
 ```
 
 或使用 IDE 打开项目后运行 `MqDlqDemoApplication` 主类。
+
+## 最终一致性（本地消息表 / Outbox）
+
+发送接口 `/send/order` 会先把消息写入 MySQL 的 `outbox_message` 表（`schema.sql` 自动建表），后台定时任务再投递到 RabbitMQ，投递成功后将 outbox 状态更新为 `SENT`。
 
 ## 测试场景（通过 `/send/order` 发送不同 orderId）
 
