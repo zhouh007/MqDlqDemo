@@ -1,28 +1,29 @@
 # 推送到 GitHub 的步骤
 
-## 1. 在 GitHub 上创建新仓库
+## 仓库地址
 
-- 打开 https://github.com/new
-- 仓库名可填：`mq-dlq-demo`
-- 不要勾选 “Add a README”（本地已有）
-- 创建后记下仓库地址，例如：`https://github.com/你的用户名/mq-dlq-demo.git`
+- **HTTPS**: https://github.com/zhouh007/MqDlqDemo.git  
+- **SSH**: git@github.com:zhouh007/MqDlqDemo.git  
 
-## 2. 在本地项目目录执行
+本地已执行：`git init`、`git add`、`git commit`、`git remote add origin`、`git branch -M main`。
 
-在项目根目录 `mq-dlq-demo` 下打开终端（PowerShell 或 CMD），执行：
+## 你只需在本地执行推送
+
+在项目根目录 `mq-dlq-demo` 下打开终端，执行：
 
 ```bash
-git init
-git add .
-git commit -m "feat: RabbitMQ 死信队列与异常分类处理示例"
-git branch -M main
-git remote add origin https://github.com/你的用户名/mq-dlq-demo.git
 git push -u origin main
 ```
 
-将 `你的用户名` 替换为你的 GitHub 用户名；若使用 SSH 地址，将 `origin` 的 URL 改为 `git@github.com:你的用户名/mq-dlq-demo.git`。
+若远程已有内容（如 README），首次推送可能被拒绝，可先合并再推：
 
-## 3. 若推送时要求登录
+```bash
+git pull origin main --allow-unrelated-histories
+# 若有冲突，解决后 git add . && git commit
+git push -u origin main
+```
+
+## 若推送时要求登录
 
 - **HTTPS**：会提示输入 GitHub 用户名和密码；密码处需使用 [Personal Access Token](https://github.com/settings/tokens)（不再支持账号密码）。
 - **SSH**：需已配置 SSH 公钥到 GitHub，使用 `git@github.com:用户名/mq-dlq-demo.git` 形式的地址。
