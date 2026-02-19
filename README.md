@@ -1,4 +1,6 @@
-# MQ 死信队列与异常分类处理示例
+# MqDlqDemo
+
+mq最终一致性落地demo：MQ 死信队列与异常分类处理示例。
 
 Spring Boot + RabbitMQ 实现：按异常类型进行 Ack/Nack，配合 Spring Retry 与死信队列（DLQ）。
 
